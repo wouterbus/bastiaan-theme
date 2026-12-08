@@ -23,9 +23,28 @@ shopify theme dev --store <your-store>.myshopify.com   # live preview with hot r
 shopify theme push --unpublished                       # upload as a new draft theme
 ```
 
+## Content setup in the Shopify admin
+
+- Products with the handles `orange-cedar` and `smoked-pine` (the homepage and
+  cross-sell look them up by handle).
+- Label color: tag a product `label-olive` or `label-beige`. Without a tag,
+  Smoked Pine is beige and everything else olive.
+- Navigation menus `main-menu` (header) and `footer` (footer).
+- A page with the handle `about` enables the link under the brand statement.
+- Store copy lives in `locales/en.default.json` and `locales/nl.json`, editable
+  in the admin under Online Store > Themes > Edit default theme content.
+
+## Fonts
+
+Headings use Cormorant Garamond (SIL Open Font License, see
+`licenses/`), self-hosted as Latin-subset WOFF2 in `assets/`. The body font
+is picked in theme settings.
+
 ## Status
 
 - [x] Skeleton scaffold, brand color tokens, logo asset
-- [ ] Heading font (self-hosted serif), header with wordmark
-- [ ] Homepage, product, About, FAQ, contact templates
-- [ ] Dutch and English locale files
+- [x] Heading font, header with wordmark and language switch, footer with newsletter
+- [x] Homepage, product page, cart, generic page
+- [x] Dutch and English locale files (draft copy)
+- [ ] About and FAQ page content, contact page, 404 and search styling
+- [ ] Real photography and final copy

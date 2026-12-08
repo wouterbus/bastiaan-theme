@@ -1,0 +1,15 @@
+{% doc %}
+  Outputs the translated one-line scent description for a product.
+  Scent lines live in the locale files so both languages stay editable.
+
+  @param {product} product - The product to describe
+
+  @example
+  {%- capture scent_line -%}{% render 'scent-line', product: product %}{%- endcapture -%}
+{% enddoc %}
+{%- case product.handle -%}
+  {%- when 'orange-cedar' -%}
+    {{- 'products.orange_cedar_scent' | t -}}
+  {%- when 'smoked-pine' -%}
+    {{- 'products.smoked_pine_scent' | t -}}
+{%- endcase -%}

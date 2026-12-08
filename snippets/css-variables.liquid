@@ -1,14 +1,29 @@
 {% style %}
-  {% # Loads all font variantions with display: swap %}
+  {% # Body font: chosen in theme settings and loaded from Shopify's font library %}
   {{ settings.type_primary_font | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+
+  {% # Heading font: Cormorant Garamond (SIL OFL), self-hosted to match the wordmark %}
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('{{ 'cormorant-garamond.woff2' | asset_url }}') format('woff2');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('{{ 'cormorant-garamond-italic.woff2' | asset_url }}') format('woff2');
+    font-weight: 300 700;
+    font-style: italic;
+    font-display: swap;
+  }
 
   :root {
     --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
     --font-primary--style: {{ settings.type_primary_font.style }};
     --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-heading--family: 'Cormorant Garamond', Georgia, serif;
     --page-width: {{ settings.max_page_width }};
     --page-margin: {{ settings.min_page_margin }}px;
     --color-background: {{ settings.background_color }};
@@ -19,8 +34,6 @@
     --color-label-olive-text: {{ settings.label_olive_text }};
     --color-label-beige: {{ settings.label_beige }};
     --color-label-beige-text: {{ settings.label_beige_text }};
-    /* Serif for headings. TODO: self-host Cormorant Garamond (OFL) in assets/ to match the wordmark. */
-    --font-heading--family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
   }
 {% endstyle %}

@@ -1,29 +1,47 @@
 {% doc %}
-  Renders the theme's storefront footer: copyright line, footer menu,
-  and optional payment icons. Composed directly in layout/theme.liquid
-  so it appears on every page.
+  Renders the storefront footer: newsletter sign-up, footer menu, business
+  details (required for Dutch webshops) and payment icons.
+  Composed directly in layout/theme.liquid so it appears on every page.
+
+  Self-contained: callers leave the block body empty.
 {% enddoc %}
 
-<footer {{ block.shopify_attributes }}>
-  <div class="footer__copyright">
-    &copy;
-    {{ 'now' | date: '%Y' }}
-    {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
+<footer class="site-footer" {{ block.shopify_attributes }}>
+  <div class="site-footer__newsletter">
+    <h2 class="site-footer__heading">{{ 'newsletter.title' | t }}</h2>
+    <p>{{ 'newsletter.body' | t }}</p>
+    {% form 'customer', class: 'newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="newsletter-form__success">{{ 'newsletter.success' | t }}</p>
+      {%- else -%}
+        <label class="visually-hidden" for="newsletter-email">{{ 'newsletter.email' | t }}</label>
+        <input id="newsletter-email" type="email" name="contact[email]" required placeholder="{{ 'newsletter.email' | t }}" autocomplete="email">
+        <button type="submit" class="button">{{ 'newsletter.submit' | t }}</button>
+      {%- endif -%}
+    {% endform %}
   </div>
 
-  <div class="footer__links">
-    {% for link in block.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
+  <nav class="site-footer__links" aria-label="{{ 'footer.menu' | t }}">
+    {%- for link in block.settings.menu.links -%}
+      <a href="{{ link.url }}">{{ link.title | escape }}</a>
+    {%- endfor -%}
+  </nav>
+
+  <div class="site-footer__legal">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+    {%- if block.settings.business_details != blank -%}
+      <p>{{ block.settings.business_details }}</p>
+    {%- endif -%}
   </div>
 
-  <div class="footer__payment">
-    {% if block.settings.show_payment_icons %}
-      {% for type in shop.enabled_payment_types %}
+  {%- if block.settings.show_payment_icons -%}
+    <div class="site-footer__payment">
+      {%- for type in shop.enabled_payment_types -%}
         {{ type | payment_type_svg_tag }}
-      {% endfor %}
-    {% endif %}
-  </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
 </footer>
 
 {% schema %}
@@ -33,7 +51,14 @@
     {
       "type": "link_list",
       "id": "menu",
-      "label": "t:labels.menu"
+      "label": "t:labels.menu",
+      "default": "footer"
+    },
+    {
+      "type": "text",
+      "id": "business_details",
+      "label": "t:labels.business_details",
+      "default": "KvK [nummer] · BTW [nummer] · [adres]"
     },
     {
       "type": "checkbox",

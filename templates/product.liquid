@@ -1,37 +1,91 @@
-{% block 'container' %}
-  <div class="product-images">
-    {% for image in product.images %}
-      {% render 'image', class: 'product-image', image: image %}
-    {% endfor %}
-  </div>
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  capture label
+    render 'label-color', product: product
+  endcapture
+  capture scent_line
+    render 'scent-line', product: product
+  endcapture
+  if product.handle == 'smoked-pine'
+    assign other = all_products['orange-cedar']
+  else
+    assign other = all_products['smoked-pine']
+  endif
+-%}
 
-  <div class="product-info">
-    <h1>{{ product.title }}</h1>
-    <p>{{ product.price | money }}</p>
-    <p>{{ product.description }}</p>
-  </div>
+{% block 'container', tag: 'section' %}
+  <div class="product product--{{ label }}">
+    <div class="product__gallery">
+      {%- for image in product.images -%}
+        {{ image | image_url: width: 1400 | image_tag: sizes: '(min-width: 990px) 55vw, 100vw', loading: 'lazy', class: 'product__image' }}
+      {%- else -%}
+        <div class="product__placeholder">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div>
+      {%- endfor -%}
+    </div>
 
-  <div class="product-form">
-    {% form 'product', product %}
-      {% assign current_variant = product.selected_or_first_available_variant %}
+    <div class="product__info">
+      <h1 class="product__title">{{ product.title | escape }}</h1>
+      {%- if scent_line != blank -%}
+        <p class="product__scent">{{ scent_line }}</p>
+      {%- endif -%}
+      <p class="product__price">{{ current_variant.price | money }}</p>
 
-      <select name="id">
-        {% for variant in product.variants %}
-          <option
-            value="{{ variant.id }}"
-            {% if variant == current_variant %}
-              selected="selected"
-            {% endif %}
-          >
-            {{ variant.title }} - {{ variant.price | money }}
-          </option>
-        {% endfor %}
-      </select>
+      {% form 'product', product, class: 'product__form' %}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- else -%}
+          <label for="variant-select">{{ 'products.variant' | t }}</label>
+          <select id="variant-select" name="id">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}" {% if variant == current_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                {{ variant.title }} · {{ variant.price | money }}
+              </option>
+            {%- endfor -%}
+          </select>
+        {%- endif -%}
 
-      <input type="text" name="quantity" min="1" value="1">
+        <div class="product__buy">
+          <label class="visually-hidden" for="quantity">{{ 'products.quantity' | t }}</label>
+          <input id="quantity" class="product__quantity" type="number" name="quantity" min="1" value="1">
+          <button type="submit" class="button" {% unless current_variant.available %}disabled{% endunless %}>
+            {%- if current_variant.available -%}
+              {{ 'products.add_to_cart' | t }}
+            {%- else -%}
+              {{ 'products.sold_out' | t }}
+            {%- endif -%}
+          </button>
+        </div>
+        {{ form | payment_button }}
+      {% endform %}
 
-      <input type="submit" value="Add to cart">
-      {{ form | payment_button }}
-    {% endform %}
+      <div class="product__description">{{ product.description }}</div>
+
+      <div class="product__details">
+        <details>
+          <summary>{{ 'products.how_to_use_title' | t }}</summary>
+          <p>{{ 'products.how_to_use' | t }}</p>
+        </details>
+        <details>
+          <summary>{{ 'products.ingredients_title' | t }}</summary>
+          <p>{{ 'products.ingredients' | t }}</p>
+        </details>
+        <details>
+          <summary>{{ 'products.shipping_title' | t }}</summary>
+          <p>{{ 'products.shipping' | t }}</p>
+        </details>
+      </div>
+    </div>
   </div>
 {% endblock %}
+
+{%- if other != blank -%}
+  {% block 'container', tag: 'section' %}
+    <div class="cross-sell">
+      <h2 class="section-title">{{ 'products.also' | t }}</h2>
+      <div class="cross-sell__card">
+        {%- capture other_scent_line -%}{% render 'scent-line', product: other %}{%- endcapture -%}
+        {% render 'product-card', product: other, scent_line: other_scent_line %}
+      </div>
+    </div>
+  {% endblock %}
+{%- endif -%}

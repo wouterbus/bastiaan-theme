@@ -46,7 +46,9 @@
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
-    "show_payment_icons": "Show payment icons"
+    "show_payment_icons": "Show payment icons",
+    "logo": "Logo",
+    "business_details": "Business details (KvK, VAT, address)"
   },
   "options": {
     "alignment": {

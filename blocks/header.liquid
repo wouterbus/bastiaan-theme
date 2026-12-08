@@ -1,33 +1,46 @@
 {% doc %}
-  Renders the theme's storefront header: shop title, main menu,
-  customer account entry, and cart link. Composed directly in
-  layout/theme.liquid so it wraps every page.
+  Renders the storefront header: main menu on the left, the Bastiaan wordmark
+  in the centre, and the language switch and cart on the right.
+  Composed directly in layout/theme.liquid so it wraps every page.
+
+  Self-contained: callers leave the block body empty.
 {% enddoc %}
 
-<header {{ block.shopify_attributes }}>
-  <h2 class="header__title">
-    {{ shop.name | link_to: routes.root_url }}
-  </h2>
+<header class="site-header" {{ block.shopify_attributes }}>
+  <nav class="site-header__menu" aria-label="{{ 'header.menu' | t }}">
+    {%- for link in block.settings.menu.links -%}
+      <a href="{{ link.url }}" {% if link.active %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {%- endfor -%}
+  </nav>
 
-  <div class="header__menu">
-    {% for link in block.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
-  </div>
+  <a class="site-header__logo" href="{{ routes.root_url }}">
+    {%- if block.settings.logo -%}
+      {{ block.settings.logo | image_url: width: 480 | image_tag: alt: shop.name }}
+    {%- else -%}
+      <img src="{{ 'logo-bastiaan.png' | asset_url }}" alt="{{ shop.name | escape }}" width="240" height="88">
+    {%- endif -%}
+  </a>
 
-  <div class="header__icons">
-    {% if shop.customer_accounts_enabled %}
-      <shopify-account menu="{{ block.settings.customer_account_menu }}">
-        {{ 'icon-account.svg' | inline_asset_content }}
-      </shopify-account>
-    {% endif %}
+  <div class="site-header__tools">
+    {%- if localization.available_languages.size > 1 -%}
+      {% form 'localization', class: 'language-switch' %}
+        <input type="hidden" name="return_to" value="{{ request.path }}">
+        {%- for language in localization.available_languages -%}
+          <button
+            type="submit"
+            name="locale_code"
+            value="{{ language.iso_code }}"
+            {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}
+          >
+            {{ language.iso_code | upcase }}
+          </button>
+        {%- endfor -%}
+      {% endform %}
+    {%- endif -%}
 
-    <a href="{{ routes.cart_url }}">
-      {% if cart.item_count > 0 %}
-        <sup>{{ cart.item_count }}</sup>
-      {% endif %}
-
-      {{ 'icon-cart.svg' | inline_asset_content }}
+    <a class="site-header__cart" href="{{ routes.cart_url }}">
+      {{ 'header.cart' | t }}
+      {%- if cart.item_count > 0 %} ({{ cart.item_count }}){% endif -%}
     </a>
   </div>
 </header>
@@ -37,15 +50,15 @@
   "name": "t:general.header",
   "settings": [
     {
-      "type": "link_list",
-      "id": "menu",
-      "label": "t:labels.menu"
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:labels.logo"
     },
     {
       "type": "link_list",
-      "id": "customer_account_menu",
-      "label": "t:labels.customer_account_menu",
-      "default": "customer-account-main-menu"
+      "id": "menu",
+      "label": "t:labels.menu",
+      "default": "main-menu"
     }
   ]
 }

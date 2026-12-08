@@ -1,0 +1,101 @@
+{
+  "404": {
+    "title": "404",
+    "not_found": "Pagina niet gevonden.",
+    "back_to_shopping": "Verder winkelen"
+  },
+  "cart": {
+    "checkout": "Afrekenen",
+    "title": "Winkelwagen",
+    "update": "Bijwerken",
+    "remove": "Verwijderen",
+    "empty": "Je winkelwagen is leeg.",
+    "continue": "Verder winkelen",
+    "subtotal": "Subtotaal",
+    "taxes_note": "Prijzen zijn inclusief btw. Verzendkosten worden berekend bij het afrekenen.",
+    "quantity": "Aantal"
+  },
+  "customers": {
+    "login": {
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "submit": "Inloggen",
+      "title": "Inloggen"
+    }
+  },
+  "collections": {
+    "title": "Collecties"
+  },
+  "password": {
+    "title": "Deze winkel opent binnenkort",
+    "password": "Wachtwoord",
+    "enter": "Binnengaan"
+  },
+  "search": {
+    "title": "Zoeken",
+    "placeholder": "Zoek producten of pagina's",
+    "submit": "Zoeken",
+    "no_results_html": "Geen resultaten voor {{ terms }}",
+    "results_for_html": "{{ count }} resultaten voor {{ terms }}"
+  },
+  "header": {
+    "menu": "Hoofdmenu",
+    "cart": "Winkelwagen"
+  },
+  "footer": {
+    "menu": "Footermenu"
+  },
+  "newsletter": {
+    "title": "Nieuws uit de badkamer",
+    "body": "Nieuwe geuren en nieuwe voorraad, een paar keer per jaar.",
+    "email": "E-mailadres",
+    "submit": "Aanmelden",
+    "success": "Dank je. Je staat op de lijst."
+  },
+  "home": {
+    "hero_title": "Doe rustig aan. Laat het bad vollopen.",
+    "hero_subline": "Badolie, met de hand gemaakt in Nederland.",
+    "hero_button": "Bekijk de oliën",
+    "oils_title": "Twee oliën",
+    "no_products": "Voeg producten toe met de handles orange-cedar en smoked-pine om ze hier te tonen.",
+    "statement": "Bastiaan maakt badolie in kleine batches, met de hand, in Nederland. Twee geuren, geïnspireerd op het bos en het haardvuur. Precies wat je nodig hebt voor een lang, warm bad.",
+    "statement_link": "Over Bastiaan",
+    "how_title": "Zo gebruik je het",
+    "how_step_1": "Laat een warm bad vollopen.",
+    "how_step_2": "Voeg twee doppen olie toe onder de lopende kraan.",
+    "how_step_3": "Leun achterover en blijf even liggen.",
+    "made_title": "Gemaakt in Nederland",
+    "made_body": "Met de hand gemaakt in kleine batches, fles voor fles."
+  },
+  "products": {
+    "add_to_cart": "In winkelwagen",
+    "sold_out": "Uitverkocht",
+    "variant": "Optie",
+    "quantity": "Aantal",
+    "orange_cedar_scent": "Heldere sinaasappelschil op warm cederhout.",
+    "smoked_pine_scent": "Dennennaalden en een vleugje houtvuur.",
+    "how_to_use_title": "Gebruik",
+    "how_to_use": "Voeg twee doppen toe aan een warm, vollopend bad. Let op: de badkuip kan glad worden.",
+    "ingredients_title": "Ingrediënten",
+    "ingredients": "Volledige ingrediëntenlijst (INCI) volgt binnenkort.",
+    "shipping_title": "Verzending en retour",
+    "shipping": "Verzending binnen Nederland in 1 tot 3 werkdagen. 14 dagen bedenktijd op ongeopende flessen.",
+    "also": "Probeer ook"
+  },
+  "blog": {
+    "article_comments": "Reacties",
+    "article_metadata_html": "{{ date }} door {{ author }}",
+    "comment_form_body": "Reactie",
+    "comment_form_email": "E-mail",
+    "comment_form_name": "Naam",
+    "comment_form_submit": "Plaatsen",
+    "comment_form_title": "Plaats een reactie"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Toevoegen aan Apple Wallet",
+    "card": "Cadeaukaart",
+    "expired": "Deze cadeaukaart is verlopen",
+    "expires_on": "Geldig tot {{ expires_on }}",
+    "use_at_checkout": "Gebruik deze cadeaukaart bij het afrekenen"
+  }
+}

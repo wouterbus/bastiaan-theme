@@ -1,0 +1,43 @@
+{% doc %}
+  Renders a product card on its label color, with image, name, scent line,
+  price and a quick add-to-cart button.
+
+  @param {product} product - The product to show
+  @param {string} [scent_line] - Short scent description shown under the name
+
+  @example
+  {% render 'product-card', product: product, scent_line: 'Pine and smoke' %}
+{% enddoc %}
+{%- capture label -%}{% render 'label-color', product: product %}{%- endcapture -%}
+{%- assign variant = product.selected_or_first_available_variant -%}
+
+<article class="product-card product-card--{{ label }}">
+  <a class="product-card__media" href="{{ product.url }}">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 900, height: 1100, crop: 'center' | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', alt: product.title }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endif -%}
+  </a>
+
+  <div class="product-card__body">
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    </h3>
+    {%- if scent_line != blank -%}
+      <p class="product-card__scent">{{ scent_line }}</p>
+    {%- endif -%}
+    <p class="product-card__price">{{ product.price | money }}</p>
+
+    {% form 'product', product, class: 'product-card__form' %}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      <button type="submit" class="button button--outline" {% unless variant.available %}disabled{% endunless %}>
+        {%- if variant.available -%}
+          {{ 'products.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.sold_out' | t }}
+        {%- endif -%}
+      </button>
+    {% endform %}
+  </div>
+</article>

@@ -1,5 +1,62 @@
-{% block 'container' %}
-  {% block 'hello-world' %}
-    {% block 'liquid-tips', tips: ['hello_world.liquid_tips_1', 'hello_world.liquid_tips_2', 'hello_world.liquid_tips_3'] %}{% endblock %}
-  {% endblock %}
+{%- liquid
+  assign orange_cedar = all_products['orange-cedar']
+  assign smoked_pine = all_products['smoked-pine']
+-%}
+
+{% block 'container', tag: 'section' %}
+  <div class="hero full-width">
+    <div class="hero__inner">
+      <h1 class="hero__title">{{ 'home.hero_title' | t }}</h1>
+      <p class="hero__subline">{{ 'home.hero_subline' | t }}</p>
+      <a class="button" href="#oils">{{ 'home.hero_button' | t }}</a>
+    </div>
+  </div>
+{% endblock %}
+
+{% block 'container', tag: 'section' %}
+  <div id="oils" class="oils">
+    <h2 class="section-title">{{ 'home.oils_title' | t }}</h2>
+    <div class="oils__grid">
+      {%- if orange_cedar != blank -%}
+        {%- capture scent_line -%}{% render 'scent-line', product: orange_cedar %}{%- endcapture -%}
+        {% render 'product-card', product: orange_cedar, scent_line: scent_line %}
+      {%- endif -%}
+      {%- if smoked_pine != blank -%}
+        {%- capture scent_line -%}{% render 'scent-line', product: smoked_pine %}{%- endcapture -%}
+        {% render 'product-card', product: smoked_pine, scent_line: scent_line %}
+      {%- endif -%}
+      {%- if orange_cedar == blank and smoked_pine == blank -%}
+        <p class="notice">{{ 'home.no_products' | t }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+{% endblock %}
+
+{% block 'container', tag: 'section', alignment: 'center' %}
+  <div class="statement">
+    <p class="statement__text">{{ 'home.statement' | t }}</p>
+    {%- if pages['about'] != blank -%}
+      <a class="text-link" href="{{ pages['about'].url }}">{{ 'home.statement_link' | t }}</a>
+    {%- endif -%}
+  </div>
+{% endblock %}
+
+{% block 'container', tag: 'section' %}
+  <div class="how-to">
+    <h2 class="section-title">{{ 'home.how_title' | t }}</h2>
+    <ol class="how-to__steps">
+      <li><span class="how-to__number">1</span><p>{{ 'home.how_step_1' | t }}</p></li>
+      <li><span class="how-to__number">2</span><p>{{ 'home.how_step_2' | t }}</p></li>
+      <li><span class="how-to__number">3</span><p>{{ 'home.how_step_3' | t }}</p></li>
+    </ol>
+  </div>
+{% endblock %}
+
+{% block 'container', tag: 'section' %}
+  <div class="made-in full-width">
+    <div class="made-in__inner">
+      <h2 class="section-title">{{ 'home.made_title' | t }}</h2>
+      <p>{{ 'home.made_body' | t }}</p>
+    </div>
+  </div>
 {% endblock %}

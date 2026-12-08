@@ -1,25 +1,45 @@
-{% block 'container' %}
-  <h1>{{ 'cart.title' | t }}</h1>
+{% block 'container', tag: 'section' %}
+  <div class="cart">
+    <h1 class="page-title">{{ 'cart.title' | t }}</h1>
 
-  <form action="{{ routes.cart_url }}" method="post">
-    <table>
-      {% for item in cart.items %}
-        <tr>
-          <td>
-            {% render 'image', image: item.image, url: item.url %}
-          </td>
-          <td>
-            <p>{{ item.product.title }}</p>
-            {{ 'cart.remove' | t | link_to: item.url_to_remove }}
-          </td>
-          <td>
-            <input type="text" name="updates[]" value="{{ item.quantity }}">
-            <input type="submit" value="{{ 'cart.update' | t }}">
-          </td>
-        </tr>
-      {% endfor %}
-    </table>
+    {%- if cart.item_count == 0 -%}
+      <p>{{ 'cart.empty' | t }}</p>
+      <a class="button" href="{{ routes.root_url }}">{{ 'cart.continue' | t }}</a>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart__form">
+        <ul class="cart__items">
+          {%- for item in cart.items -%}
+            <li class="cart__item">
+              <a class="cart__image" href="{{ item.url }}">
+                {%- if item.image -%}
+                  {{ item.image | image_url: width: 240, height: 300, crop: 'center' | image_tag: alt: item.product.title }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+                {%- endif -%}
+              </a>
+              <div class="cart__details">
+                <a class="cart__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                <p>{{ item.final_price | money }}</p>
+                <a class="text-link" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+              </div>
+              <div class="cart__quantity">
+                <label class="visually-hidden" for="qty-{{ forloop.index }}">{{ 'cart.quantity' | t }}</label>
+                <input id="qty-{{ forloop.index }}" type="number" min="0" name="updates[]" value="{{ item.quantity }}">
+              </div>
+              <p class="cart__line-total">{{ item.final_line_price | money }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
 
-    <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
-  </form>
+        <div class="cart__summary">
+          <p class="cart__subtotal">{{ 'cart.subtotal' | t }} <span>{{ cart.total_price | money }}</span></p>
+          <p class="cart__note">{{ 'cart.taxes_note' | t }}</p>
+          <div class="cart__actions">
+            <button type="submit" class="button button--outline">{{ 'cart.update' | t }}</button>
+            <button type="submit" name="checkout" class="button">{{ 'cart.checkout' | t }}</button>
+          </div>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
 {% endblock %}

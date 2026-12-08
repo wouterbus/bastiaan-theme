@@ -1,0 +1,21 @@
+{% doc %}
+  Outputs the label color name ('olive' or 'beige') for a product.
+  Tag a product `label-beige` or `label-olive` in the admin to set it.
+  Without a tag, Smoked Pine falls back to beige and everything else to olive.
+
+  @param {product} product - The product to read the label color for
+
+  @example
+  {%- capture label -%}{% render 'label-color', product: product %}{%- endcapture -%}
+{% enddoc %}
+{%- liquid
+  assign label = 'olive'
+  if product.tags contains 'label-beige'
+    assign label = 'beige'
+  elsif product.tags contains 'label-olive'
+    assign label = 'olive'
+  elsif product.handle == 'smoked-pine'
+    assign label = 'beige'
+  endif
+  echo label
+-%}
