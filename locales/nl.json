@@ -13,7 +13,9 @@
     "continue": "Verder winkelen",
     "subtotal": "Subtotaal",
     "taxes_note": "Prijzen zijn inclusief btw. Verzendkosten worden berekend bij het afrekenen.",
-    "quantity": "Aantal"
+    "quantity": "Aantal",
+    "summary": "Overzicht",
+    "returns": "14 dagen bedenktijd op ongeopende flessen"
   },
   "customers": {
     "login": {
@@ -24,7 +26,8 @@
     }
   },
   "collections": {
-    "title": "Collecties"
+    "title": "Collecties",
+    "empty": "Nog geen producten."
   },
   "password": {
     "title": "Deze winkel opent binnenkort",
@@ -86,7 +89,8 @@
     "shipping_title": "Verzending en retour",
     "shipping": "Verzending binnen Nederland in 1 tot 3 werkdagen. 14 dagen bedenktijd op ongeopende flessen.",
     "also": "Probeer ook",
-    "type": "Bad- & lichaamsolie"
+    "type": "Bad- & lichaamsolie",
+    "discover": "Ontdek de geur"
   },
   "blog": {
     "article_comments": "Reacties",

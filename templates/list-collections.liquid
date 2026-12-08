@@ -1,27 +1,20 @@
-{% block 'container' %}
-  <h1>{{ 'collections.title' | t }}</h1>
+{% block 'container', tag: 'section' %}
+  <header class="catalog-header">
+    <h1 class="page-title">{{ 'collections.title' | t }}</h1>
+  </header>
 
-  <div class="collections collections--full" style="--grid-gap: 10px">
-    {% for collection in collections %}
+  <div class="catalog-grid">
+    {%- for collection in collections -%}
       <a class="collection-card" href="{{ collection.url }}">
-        {% if collection.featured_image %}
-          {% render 'image',
-            class: 'collection-card__image',
-            image: collection.featured_image,
-            width: 600,
-            height: 600,
-            crop: 'center'
-          %}
-        {% endif %}
-
-        <div class="collection-card__content">
-          <p>{{ collection.title }}</p>
-
-          {% if collection.description %}
-            <p>{{ collection.description | strip_html | truncatewords: 15 }}</p>
-          {% endif %}
+        <div class="collection-card__media">
+          {%- if collection.featured_image -%}
+            {{ collection.featured_image | image_url: width: 900, height: 1100, crop: 'center' | image_tag: loading: 'lazy', alt: collection.title }}
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}
+          {%- endif -%}
         </div>
+        <p class="collection-card__title">{{ collection.title }}</p>
       </a>
-    {% endfor %}
+    {%- endfor -%}
   </div>
 {% endblock %}

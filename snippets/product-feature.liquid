@@ -1,0 +1,52 @@
+{% doc %}
+  Large editorial product row for the homepage: image on one side, label
+  number, name, scent line, scent notes, price and add-to-cart on the other.
+
+  @param {product} product - The product to feature
+  @param {boolean} [reverse] - Put the image on the right
+
+  @example
+  {% render 'product-feature', product: product, reverse: true %}
+{% enddoc %}
+{%- capture number -%}{% render 'product-number', product: product %}{%- endcapture -%}
+{%- capture scent_line -%}{% render 'scent-line', product: product %}{%- endcapture -%}
+{%- assign variant = product.selected_or_first_available_variant -%}
+
+<article class="feature{% if reverse %} feature--reverse{% endif %}">
+  <a class="feature__media" href="{{ product.url }}">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 1400, height: 1400, crop: 'center' | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 55vw, 100vw', alt: product.title }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endif -%}
+  </a>
+
+  <div class="feature__body">
+    {%- if number != blank -%}
+      <p class="label-meta">{{ number }}</p>
+    {%- endif -%}
+    <h3 class="feature__title">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    </h3>
+    {%- if scent_line != blank -%}
+      <p class="feature__scent">{{ scent_line }}</p>
+    {%- endif -%}
+
+    {% render 'scent-notes', product: product %}
+
+    <div class="feature__buy">
+      <p class="feature__price">{{ product.price | money }}</p>
+      {% form 'product', product, class: 'feature__form' %}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <button type="submit" class="button" {% unless variant.available %}disabled{% endunless %}>
+          {%- if variant.available -%}
+            {{ 'products.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      {% endform %}
+    </div>
+    <a class="text-link" href="{{ product.url }}">{{ 'products.discover' | t }}</a>
+  </div>
+</article>

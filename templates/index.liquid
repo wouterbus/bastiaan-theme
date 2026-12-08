@@ -12,42 +12,6 @@
   {% endblock %}
 {% endblock %}
 
-{% block 'container', tag: 'section' %}
-  <ul class="promises" role="list">
-    <li>
-      <span class="promises__mark" aria-hidden="true">I</span>
-      <p>{{ 'home.promise_1' | t }}</p>
-    </li>
-    <li>
-      <span class="promises__mark" aria-hidden="true">II</span>
-      <p>{{ 'home.promise_2' | t }}</p>
-    </li>
-    <li>
-      <span class="promises__mark" aria-hidden="true">III</span>
-      <p>{{ 'home.promise_3' | t }}</p>
-    </li>
-  </ul>
-{% endblock %}
-
-{% block 'container', tag: 'section' %}
-  <div id="oils" class="oils">
-    <h2 class="section-title">{{ 'home.oils_title' | t }}</h2>
-    <div class="oils__grid">
-      {%- if orange_cedar != blank -%}
-        {%- capture scent_line -%}{% render 'scent-line', product: orange_cedar %}{%- endcapture -%}
-        {% render 'product-card', product: orange_cedar, scent_line: scent_line %}
-      {%- endif -%}
-      {%- if smoked_pine != blank -%}
-        {%- capture scent_line -%}{% render 'scent-line', product: smoked_pine %}{%- endcapture -%}
-        {% render 'product-card', product: smoked_pine, scent_line: scent_line %}
-      {%- endif -%}
-      {%- if orange_cedar == blank and smoked_pine == blank -%}
-        <p class="notice">{{ 'home.no_products' | t }}</p>
-      {%- endif -%}
-    </div>
-  </div>
-{% endblock %}
-
 {% block 'container', tag: 'section', alignment: 'center' %}
   <div class="statement">
     <p class="statement__text">{{ 'home.statement' | t }}</p>
@@ -58,21 +22,36 @@
 {% endblock %}
 
 {% block 'container', tag: 'section' %}
-  <div class="how-to">
-    <h2 class="section-title">{{ 'home.how_title' | t }}</h2>
-    <ol class="how-to__steps">
-      <li><span class="how-to__number">1</span><p>{{ 'home.how_step_1' | t }}</p></li>
-      <li><span class="how-to__number">2</span><p>{{ 'home.how_step_2' | t }}</p></li>
-      <li><span class="how-to__number">3</span><p>{{ 'home.how_step_3' | t }}</p></li>
-    </ol>
+  <div id="oils" class="features">
+    {%- if orange_cedar != blank -%}
+      {% render 'product-feature', product: orange_cedar %}
+    {%- endif -%}
+    {%- if smoked_pine != blank -%}
+      {% render 'product-feature', product: smoked_pine, reverse: true %}
+    {%- endif -%}
+    {%- if orange_cedar == blank and smoked_pine == blank -%}
+      <p class="notice">{{ 'home.no_products' | t }}</p>
+    {%- endif -%}
   </div>
 {% endblock %}
 
 {% block 'container', tag: 'section' %}
-  <div class="made-in full-width">
-    <div class="made-in__inner">
-      <h2 class="section-title">{{ 'home.made_title' | t }}</h2>
-      <p>{{ 'home.made_body' | t }}</p>
+  <div class="ritual full-width">
+    <div class="ritual__inner">
+      <h2 class="section-title">{{ 'home.how_title' | t }}</h2>
+      <ol class="ritual__steps">
+        <li><span class="ritual__number" aria-hidden="true">I</span><p>{{ 'home.how_step_1' | t }}</p></li>
+        <li><span class="ritual__number" aria-hidden="true">II</span><p>{{ 'home.how_step_2' | t }}</p></li>
+        <li><span class="ritual__number" aria-hidden="true">III</span><p>{{ 'home.how_step_3' | t }}</p></li>
+      </ol>
     </div>
   </div>
+{% endblock %}
+
+{% block 'container', tag: 'section', alignment: 'center' %}
+  <ul class="promises" role="list">
+    <li><p>{{ 'home.promise_1' | t }}</p></li>
+    <li><p>{{ 'home.promise_2' | t }}</p></li>
+    <li><p>{{ 'home.promise_3' | t }}</p></li>
+  </ul>
 {% endblock %}

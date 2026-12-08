@@ -22,7 +22,9 @@
     "continue": "Continue shopping",
     "subtotal": "Subtotal",
     "taxes_note": "Prices include VAT. Shipping is calculated at checkout.",
-    "quantity": "Quantity"
+    "quantity": "Quantity",
+    "summary": "Summary",
+    "returns": "14-day returns on unopened bottles"
   },
   "customers": {
     "login": {
@@ -33,7 +35,8 @@
     }
   },
   "collections": {
-    "title": "Collections"
+    "title": "Collections",
+    "empty": "No products yet."
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -102,7 +105,8 @@
     "shipping_title": "Shipping and returns",
     "shipping": "Ships within the Netherlands in 1 to 3 working days. 14-day returns on unopened bottles.",
     "also": "Also try",
-    "type": "Bath & body oil"
+    "type": "Bath & body oil",
+    "discover": "Discover the scent"
   },
   "about": {
     "eyebrow": "Made by hand in the Netherlands",
