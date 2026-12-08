@@ -13,6 +13,23 @@
 {% endblock %}
 
 {% block 'container', tag: 'section' %}
+  <ul class="promises" role="list">
+    <li>
+      <span class="promises__mark" aria-hidden="true">I</span>
+      <p>{{ 'home.promise_1' | t }}</p>
+    </li>
+    <li>
+      <span class="promises__mark" aria-hidden="true">II</span>
+      <p>{{ 'home.promise_2' | t }}</p>
+    </li>
+    <li>
+      <span class="promises__mark" aria-hidden="true">III</span>
+      <p>{{ 'home.promise_3' | t }}</p>
+    </li>
+  </ul>
+{% endblock %}
+
+{% block 'container', tag: 'section' %}
   <div id="oils" class="oils">
     <h2 class="section-title">{{ 'home.oils_title' | t }}</h2>
     <div class="oils__grid">

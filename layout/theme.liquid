@@ -28,7 +28,9 @@
   </head>
 
   <body>
-    {% block 'container', tag: 'div' %}
+    {% block 'announcement' -%}{%- endblock %}
+
+    {% block 'container', tag: 'div', class: 'header-wrapper' %}
       {% block 'header' -%}{%- endblock %}
     {% endblock %}
 

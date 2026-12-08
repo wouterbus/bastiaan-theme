@@ -32,7 +32,8 @@
     "sidebar": "Sidebar",
     "theme": "Theme",
     "typography": "Typography",
-    "hero": "Hero"
+    "hero": "Hero",
+    "announcement": "Announcement bar"
   },
   "labels": {
     "alignment": "Alignment",
@@ -50,7 +51,9 @@
     "show_payment_icons": "Show payment icons",
     "logo": "Logo",
     "business_details": "Business details (KvK, VAT, address)",
-    "image": "Image"
+    "image": "Image",
+    "show": "Show",
+    "text": "Text"
   },
   "options": {
     "alignment": {

@@ -67,7 +67,10 @@
     "made_title": "Gemaakt in Nederland",
     "made_body": "Met de hand gemaakt in kleine batches, fles voor fles.",
     "hero_eyebrow": "Bad- & lichaamsolie · No. 01 en No. 02",
-    "hero_image_alt": "Amberkleurige fles Bastiaan Orange Cedar badolie op travertijn"
+    "hero_image_alt": "Amberkleurige fles Bastiaan Orange Cedar badolie op travertijn",
+    "promise_1": "Met de hand gemaakt in Nederland",
+    "promise_2": "Gegoten in kleine batches",
+    "promise_3": "Gebotteld in amberkleurig glas"
   },
   "products": {
     "add_to_cart": "In winkelwagen",
@@ -136,5 +139,8 @@
     "smoked_pine_top": "Dennennaald, jeneverbes",
     "smoked_pine_heart": "Zilverspar, rozemarijn",
     "smoked_pine_base": "Houtrook, guajakhout"
+  },
+  "announcement": {
+    "default": "Met de hand gemaakt in Nederland · Verzending binnen Nederland in 1 tot 3 werkdagen"
   }
 }

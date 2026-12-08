@@ -1,0 +1,38 @@
+{% doc %}
+  Thin announcement bar above the header. The text can be changed in the
+  theme editor; left empty, it shows the default shipping message from the
+  locale files. Turn it off with the "Show" setting.
+
+  Self-contained: callers leave the block body empty.
+{% enddoc %}
+
+{%- if block.settings.show -%}
+  <div class="announcement" {{ block.shopify_attributes }}>
+    <p>
+      {%- if block.settings.text != blank -%}
+        {{ block.settings.text }}
+      {%- else -%}
+        {{ 'announcement.default' | t }}
+      {%- endif -%}
+    </p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:general.announcement",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show",
+      "label": "t:labels.show",
+      "default": true
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    }
+  ]
+}
+{% endschema %}

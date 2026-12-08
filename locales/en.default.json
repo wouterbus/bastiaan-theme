@@ -83,7 +83,10 @@
     "made_title": "Made in the Netherlands",
     "made_body": "Made by hand in small batches, bottle by bottle.",
     "hero_eyebrow": "Bath & body oil · No. 01 and No. 02",
-    "hero_image_alt": "Amber bottle of Bastiaan Orange Cedar bath oil on travertine stone"
+    "hero_image_alt": "Amber bottle of Bastiaan Orange Cedar bath oil on travertine stone",
+    "promise_1": "Made by hand in the Netherlands",
+    "promise_2": "Poured in small batches",
+    "promise_3": "Bottled in amber glass"
   },
   "products": {
     "add_to_cart": "Add to cart",
@@ -136,5 +139,8 @@
     "smoked_pine_top": "Pine needle, juniper",
     "smoked_pine_heart": "Fir balsam, rosemary",
     "smoked_pine_base": "Woodsmoke, guaiac wood"
+  },
+  "announcement": {
+    "default": "Hand-made in the Netherlands · Shipping within the Netherlands in 1 to 3 working days"
   }
 }

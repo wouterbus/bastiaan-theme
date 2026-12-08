@@ -4,6 +4,8 @@
   layout element and renders the composed body via {{ content }}.
 
   @param {string} [tag] - HTML element for the wrapper. Default: 'section'.
+  @param {string} [class] - Extra class names for the wrapper.
+  @param {string} [content] - The composed page content.
 
   @example Default section wrapper
   {% block 'container' %}
@@ -19,7 +21,7 @@
 
 {%- assign tag = tag | default: 'section' -%}
 
-<{{ tag }} class="block-container" style="--text-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
+<{{ tag }} class="block-container {{ class }}" style="--text-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
   {{ content }}
 </{{ tag }}>
 

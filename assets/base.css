@@ -901,3 +901,116 @@ summary:focus-visible {
     padding-block-end: 4.5rem;
   }
 }
+
+/* Announcement bar */
+.announcement {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.6rem var(--page-margin);
+}
+
+/* Sticky header on cream */
+.header-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--color-paper);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+/* Promise strip */
+.promises {
+  list-style: none;
+  padding: var(--space-m) 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-m);
+  border-block-end: var(--rule);
+}
+
+.promises li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-s);
+}
+
+.promises__mark {
+  font-family: var(--font-heading--family);
+  font-size: 1.4rem;
+  color: var(--color-brass);
+  min-width: 2ch;
+}
+
+.promises p {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 749px) {
+  .promises {
+    grid-template-columns: 1fr;
+    gap: var(--space-s);
+  }
+}
+
+/* Accordions: plus and minus marker */
+details > summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::after {
+  content: '+';
+  font-family: var(--font-heading--family);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-brass);
+}
+
+details[open] > summary::after {
+  content: '\2212';
+}
+
+/* Links */
+.site-header a,
+.site-footer a,
+.text-link {
+  transition: opacity 0.2s;
+}
+
+.site-header a:hover,
+.site-footer a:hover,
+.text-link:hover {
+  opacity: 0.6;
+}
+
+/* Product page: keep the info column below the sticky header */
+.product__info {
+  top: 7rem;
+}
