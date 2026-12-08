@@ -9,6 +9,7 @@
   {% render 'product-card', product: product, scent_line: 'Pine and smoke' %}
 {% enddoc %}
 {%- capture label -%}{% render 'label-color', product: product %}{%- endcapture -%}
+{%- capture number -%}{% render 'product-number', product: product %}{%- endcapture -%}
 {%- assign variant = product.selected_or_first_available_variant -%}
 
 <article class="product-card product-card--{{ label }}">
@@ -21,6 +22,9 @@
   </a>
 
   <div class="product-card__body">
+    {%- if number != blank -%}
+      <p class="label-meta">{{ number }}</p>
+    {%- endif -%}
     <h3 class="product-card__title">
       <a href="{{ product.url }}">{{ product.title | escape }}</a>
     </h3>

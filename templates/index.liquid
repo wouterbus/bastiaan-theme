@@ -4,13 +4,12 @@
 -%}
 
 {% block 'container', tag: 'section' %}
-  <div class="hero full-width">
-    <div class="hero__inner">
-      <h1 class="hero__title">{{ 'home.hero_title' | t }}</h1>
-      <p class="hero__subline">{{ 'home.hero_subline' | t }}</p>
-      <a class="button" href="#oils">{{ 'home.hero_button' | t }}</a>
-    </div>
-  </div>
+  {% block 'hero' %}
+    <p class="eyebrow">{{ 'home.hero_eyebrow' | t }}</p>
+    <h1 class="hero__title">{{ 'home.hero_title' | t }}</h1>
+    <p class="hero__subline">{{ 'home.hero_subline' | t }}</p>
+    <a class="button" href="#oils">{{ 'home.hero_button' | t }}</a>
+  {% endblock %}
 {% endblock %}
 
 {% block 'container', tag: 'section' %}

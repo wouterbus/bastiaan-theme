@@ -65,7 +65,9 @@
     "how_step_2": "Voeg twee doppen olie toe onder de lopende kraan.",
     "how_step_3": "Leun achterover en blijf even liggen.",
     "made_title": "Gemaakt in Nederland",
-    "made_body": "Met de hand gemaakt in kleine batches, fles voor fles."
+    "made_body": "Met de hand gemaakt in kleine batches, fles voor fles.",
+    "hero_eyebrow": "Bad- & lichaamsolie · No. 01 en No. 02",
+    "hero_image_alt": "Amberkleurige fles Bastiaan Orange Cedar badolie op travertijn"
   },
   "products": {
     "add_to_cart": "In winkelwagen",
@@ -80,7 +82,8 @@
     "ingredients": "Volledige ingrediëntenlijst (INCI) volgt binnenkort.",
     "shipping_title": "Verzending en retour",
     "shipping": "Verzending binnen Nederland in 1 tot 3 werkdagen. 14 dagen bedenktijd op ongeopende flessen.",
-    "also": "Probeer ook"
+    "also": "Probeer ook",
+    "type": "Bad- & lichaamsolie"
   },
   "blog": {
     "article_comments": "Reacties",

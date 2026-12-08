@@ -6,6 +6,9 @@
   capture scent_line
     render 'scent-line', product: product
   endcapture
+  capture number
+    render 'product-number', product: product
+  endcapture
   if product.handle == 'smoked-pine'
     assign other = all_products['orange-cedar']
   else
@@ -24,6 +27,10 @@
     </div>
 
     <div class="product__info">
+      <p class="label-meta">
+        {%- if number != blank -%}{{ number }} <span aria-hidden="true">&mdash;</span> {% endif -%}
+        {{ 'products.type' | t }}
+      </p>
       <h1 class="product__title">{{ product.title | escape }}</h1>
       {%- if scent_line != blank -%}
         <p class="product__scent">{{ scent_line }}</p>

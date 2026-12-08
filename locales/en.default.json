@@ -81,7 +81,9 @@
     "how_step_2": "Add two capfuls of oil under the running tap.",
     "how_step_3": "Lie back and stay a while.",
     "made_title": "Made in the Netherlands",
-    "made_body": "Made by hand in small batches, bottle by bottle."
+    "made_body": "Made by hand in small batches, bottle by bottle.",
+    "hero_eyebrow": "Bath & body oil · No. 01 and No. 02",
+    "hero_image_alt": "Amber bottle of Bastiaan Orange Cedar bath oil on travertine stone"
   },
   "products": {
     "add_to_cart": "Add to cart",
@@ -96,7 +98,8 @@
     "ingredients": "Full ingredient list (INCI) coming soon.",
     "shipping_title": "Shipping and returns",
     "shipping": "Ships within the Netherlands in 1 to 3 working days. 14-day returns on unopened bottles.",
-    "also": "Also try"
+    "also": "Also try",
+    "type": "Bath & body oil"
   },
   "about": {
     "eyebrow": "Made by hand in the Netherlands",

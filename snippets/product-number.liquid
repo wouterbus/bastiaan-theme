@@ -1,0 +1,23 @@
+{% doc %}
+  Outputs the label number for a product, e.g. "No. 01", as printed on the bottle.
+  Reads the `custom.number` product metafield when set; otherwise falls back by handle.
+
+  @param {product} product - The product to number
+
+  @example
+  {%- capture number -%}{% render 'product-number', product: product %}{%- endcapture -%}
+{% enddoc %}
+{%- liquid
+  assign number = product.metafields.custom.number.value
+  if number == blank
+    case product.handle
+      when 'orange-cedar'
+        assign number = '01'
+      when 'smoked-pine'
+        assign number = '02'
+    endcase
+  endif
+  if number != blank
+    echo 'No. ' | append: number
+  endif
+-%}

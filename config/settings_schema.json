@@ -63,8 +63,8 @@
       {
         "type": "color",
         "id": "background_color",
-        "default": "#F7F4EE",
-        "label": "Paper (background)"
+        "default": "#F3EFE7",
+        "label": "Cream (background)"
       },
       {
         "type": "color",
@@ -73,32 +73,50 @@
         "label": "Ink (text)"
       },
       {
+        "type": "color",
+        "id": "stone_color",
+        "default": "#DDD5C7",
+        "label": "Stone (panels)"
+      },
+      {
+        "type": "color",
+        "id": "amber_color",
+        "default": "#7A4318",
+        "label": "Amber (accent)"
+      },
+      {
+        "type": "color",
+        "id": "brass_color",
+        "default": "#B39B63",
+        "label": "Brass (details)"
+      },
+      {
         "type": "header",
-        "content": "Product labels"
+        "content": "Scent accents"
       },
       {
         "type": "color",
         "id": "label_olive",
         "default": "#89925D",
-        "label": "Olive label"
+        "label": "Olive accent"
       },
       {
         "type": "color",
         "id": "label_olive_text",
         "default": "#1F1F1F",
-        "label": "Olive label text"
+        "label": "Olive accent text"
       },
       {
         "type": "color",
         "id": "label_beige",
         "default": "#E8E1D2",
-        "label": "Beige label"
+        "label": "Beige accent"
       },
       {
         "type": "color",
         "id": "label_beige_text",
         "default": "#51563A",
-        "label": "Beige label text (dark olive)"
+        "label": "Beige accent text (dark olive)"
       },
       {
         "type": "range",

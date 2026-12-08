@@ -8,9 +8,11 @@ Custom Shopify Online Store 2.0 theme for Bastiaan bath oils, built on
 | Token | Value |
 | --- | --- |
 | Ink | `#1F1F1F` |
-| Paper | `#F7F4EE` (placeholder, confirm) |
-| Olive label / text | `#89925D` / `#1F1F1F` |
-| Beige label / text | `#E8E1D2` / `#51563A` |
+| Cream (background) | `#F3EFE7` |
+| Stone (panels) | `#DDD5C7` |
+| Amber / brass (details) | `#7A4318` / `#B39B63` |
+| Olive accent / text | `#89925D` / `#1F1F1F` |
+| Beige accent / text | `#E8E1D2` / `#51563A` |
 
 Tokens are theme settings (`config/settings_schema.json`) exposed as CSS
 variables in `snippets/css-variables.liquid`.

@@ -1,0 +1,38 @@
+{% doc %}
+  Homepage hero: text on a stone panel beside a product image.
+  The image is picked in the theme editor; without one, the bundled
+  Orange Cedar render is shown.
+
+  @param {string} content - Hero text and button, supplied by the template
+
+  @example
+  {% block 'hero' %}
+    <h1>Slow down.</h1>
+  {% endblock %}
+{% enddoc %}
+
+<div class="hero full-width" {{ block.shopify_attributes }}>
+  <div class="hero__text">
+    {{ content }}
+  </div>
+  <div class="hero__media">
+    {%- if block.settings.image -%}
+      {{ block.settings.image | image_url: width: 1600 | image_tag: sizes: '(min-width: 750px) 50vw, 100vw', fetchpriority: 'high', alt: block.settings.image.alt }}
+    {%- else -%}
+      <img src="{{ 'hero-orange-cedar.jpg' | asset_url }}" width="1024" height="1024" alt="{{ 'home.hero_image_alt' | t }}" fetchpriority="high">
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    }
+  ]
+}
+{% endschema %}
