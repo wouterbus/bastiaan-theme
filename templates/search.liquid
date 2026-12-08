@@ -1,7 +1,7 @@
-{% block 'container' %}
-  <h1>{{ 'search.title' | t }}</h1>
+{% block 'container', tag: 'section' %}
+  <h1 class="page-title">{{ 'search.title' | t }}</h1>
 
-  <form action="{{ routes.search_url }}" method="get" role="search">
+  <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
     <input
       type="search"
       size="50"
@@ -9,7 +9,7 @@
       value="{{ search.terms | escape }}"
       placeholder="{{ 'search.placeholder' | t }}"
     >
-    <button type="submit">{{ 'search.submit' | t }}</button>
+    <button type="submit" class="button">{{ 'search.submit' | t }}</button>
   </form>
 
   {% if search.performed %}

@@ -564,3 +564,134 @@ a {
   width: 38px;
   height: 24px;
 }
+
+/* About */
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-hero {
+  background: var(--color-label-beige);
+  color: var(--color-label-beige-text);
+}
+
+.about-hero__inner {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--page-margin) var(--space-l);
+}
+
+.about-hero .page-title {
+  margin-block: var(--space-s) 0;
+}
+
+.about {
+  max-width: 62ch;
+  padding-block: var(--space-l);
+  display: grid;
+  gap: var(--space-m);
+  justify-items: start;
+}
+
+.about__body {
+  font-size: 1.15rem;
+}
+
+/* FAQ */
+.faq {
+  max-width: 62ch;
+  padding-block-end: var(--space-l);
+}
+
+.faq__intro {
+  margin-block-end: var(--space-m);
+}
+
+.faq__list details {
+  border-block-start: var(--rule);
+  padding-block: var(--space-s);
+}
+
+.faq__list details:last-child {
+  border-block-end: var(--rule);
+}
+
+.faq__list summary {
+  cursor: pointer;
+  font-family: var(--font-heading--family);
+  font-size: 1.5rem;
+}
+
+.faq__list p {
+  margin-block-start: var(--space-xs);
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-l);
+  padding-block-end: var(--space-l);
+}
+
+.contact__form {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  margin-block-start: var(--space-l);
+}
+
+.contact__form input,
+.contact__form textarea,
+.search-form input {
+  padding: 0.8rem;
+  border: 1px solid var(--color-ink);
+  background: transparent;
+  color: inherit;
+}
+
+.contact__form .button {
+  justify-self: start;
+  margin-block-start: var(--space-s);
+}
+
+.form-success {
+  padding: var(--space-s);
+  background: var(--color-label-olive);
+  color: var(--color-label-olive-text);
+}
+
+/* 404 */
+.not-found {
+  padding-block: var(--space-xl);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-s);
+}
+
+.not-found__code {
+  font-family: var(--font-heading--family);
+  font-size: 6rem;
+  line-height: 1;
+}
+
+/* Search */
+.search-form {
+  display: flex;
+  gap: var(--space-xs);
+  max-width: 560px;
+  margin-block-end: var(--space-m);
+}
+
+.search-form input {
+  flex: 1;
+}
+
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-m);
+  padding-block: var(--space-m) var(--space-l);
+}

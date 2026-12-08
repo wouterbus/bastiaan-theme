@@ -1,0 +1,32 @@
+{% block 'container', tag: 'section' %}
+  <div class="contact">
+    <div class="contact__intro">
+      <h1 class="page-title">{{ page.title }}</h1>
+      {%- if page.content != blank -%}
+        <div class="rte">{{ page.content }}</div>
+      {%- else -%}
+        <p>{{ 'contact.intro' | t }}</p>
+      {%- endif -%}
+    </div>
+
+    {% form 'contact', class: 'contact__form' %}
+      {%- if form.posted_successfully? -%}
+        <p class="form-success">{{ 'contact.success' | t }}</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        {{ form.errors | default_errors }}
+      {%- endif -%}
+
+      <label for="contact-name">{{ 'contact.name' | t }}</label>
+      <input id="contact-name" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+
+      <label for="contact-email">{{ 'contact.email' | t }}</label>
+      <input id="contact-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+
+      <label for="contact-message">{{ 'contact.message' | t }}</label>
+      <textarea id="contact-message" name="contact[body]" rows="6" required>{{ form.body }}</textarea>
+
+      <button type="submit" class="button">{{ 'contact.submit' | t }}</button>
+    {% endform %}
+  </div>
+{% endblock %}

@@ -1,11 +1,7 @@
-{% block 'container' %}
-  <h1>{{ '404.title' | t }}</h1>
-
-  <p>
-    {{ '404.not_found' | t }}
-  </p>
-
-  <a href="{{ routes.all_products_collection_url }}">
-    {{ '404.back_to_shopping' | t }}
-  </a>
+{% block 'container', tag: 'section', alignment: 'center' %}
+  <div class="not-found">
+    <p class="not-found__code">{{ '404.title' | t }}</p>
+    <h1 class="page-title">{{ '404.not_found' | t }}</h1>
+    <a class="button" href="{{ routes.root_url }}">{{ '404.back_to_shopping' | t }}</a>
+  </div>
 {% endblock %}

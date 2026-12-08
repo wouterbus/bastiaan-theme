@@ -97,5 +97,29 @@
     "expired": "Deze cadeaukaart is verlopen",
     "expires_on": "Geldig tot {{ expires_on }}",
     "use_at_checkout": "Gebruik deze cadeaukaart bij het afrekenen"
+  },
+  "about": {
+    "eyebrow": "Met de hand gemaakt in Nederland",
+    "fallback": "Voeg het merkverhaal toe aan deze pagina in de Shopify-admin onder Webwinkel > Pagina's."
+  },
+  "faq": {
+    "q1": "Hoe lang doe ik met een fles?",
+    "a1": "Ongeveer [x] baden, afhankelijk van hoeveel je gebruikt.",
+    "q2": "Is het geschikt voor een gevoelige huid?",
+    "a2": "[Antwoord uit de veiligheidsbeoordeling.]",
+    "q3": "Kan ik het ook als lichaamsolie gebruiken?",
+    "a3": "[Alleen als de veiligheidsbeoordeling dit toestaat.]",
+    "q4": "Wat kost verzending en hoe snel is het er?",
+    "a4": "[€x], binnen Nederland bezorgd in [x] werkdagen.",
+    "q5": "Kan ik mijn bestelling retourneren?",
+    "a5": "Ja, ongeopende flessen binnen 14 dagen. Neem contact op via de contactpagina."
+  },
+  "contact": {
+    "intro": "Vragen over een bestelling of de oliën? Stuur een bericht, dan reageren we binnen twee werkdagen.",
+    "name": "Naam",
+    "email": "E-mail",
+    "message": "Bericht",
+    "submit": "Versturen",
+    "success": "Dank je. We nemen snel contact met je op."
   }
 }

@@ -1,0 +1,21 @@
+{% block 'container', tag: 'section' %}
+  <div class="about-hero full-width">
+    <div class="about-hero__inner">
+      <p class="eyebrow">{{ 'about.eyebrow' | t }}</p>
+      <h1 class="page-title">{{ page.title }}</h1>
+    </div>
+  </div>
+{% endblock %}
+
+{% block 'container', tag: 'section' %}
+  <article class="about">
+    <div class="about__body rte">
+      {%- if page.content != blank -%}
+        {{ page.content }}
+      {%- else -%}
+        <p>{{ 'about.fallback' | t }}</p>
+      {%- endif -%}
+    </div>
+    <a class="button button--outline" href="{{ routes.root_url }}#oils">{{ 'home.hero_button' | t }}</a>
+  </article>
+{% endblock %}

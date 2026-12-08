@@ -97,5 +97,29 @@
     "shipping_title": "Shipping and returns",
     "shipping": "Ships within the Netherlands in 1 to 3 working days. 14-day returns on unopened bottles.",
     "also": "Also try"
+  },
+  "about": {
+    "eyebrow": "Made by hand in the Netherlands",
+    "fallback": "Add the brand story to this page in the Shopify admin under Online Store > Pages."
+  },
+  "faq": {
+    "q1": "How long does a bottle last?",
+    "a1": "About [x] baths, depending on how much you use.",
+    "q2": "Is it suitable for sensitive skin?",
+    "a2": "[Answer from the safety assessment.]",
+    "q3": "Can I use it as a body oil?",
+    "a3": "[Only if the safety assessment allows it.]",
+    "q4": "What does shipping cost and how fast is it?",
+    "a4": "[€x], delivered within the Netherlands in [x] working days.",
+    "q5": "Can I return my order?",
+    "a5": "Yes, unopened bottles within 14 days. Get in touch through the contact page."
+  },
+  "contact": {
+    "intro": "Questions about an order or the oils? Send a message and we'll reply within two working days.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "submit": "Send",
+    "success": "Thank you. We'll get back to you soon."
   }
 }

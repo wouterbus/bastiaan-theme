@@ -30,7 +30,10 @@ shopify theme push --unpublished                       # upload as a new draft t
 - Label color: tag a product `label-olive` or `label-beige`. Without a tag,
   Smoked Pine is beige and everything else olive.
 - Navigation menus `main-menu` (header) and `footer` (footer).
-- A page with the handle `about` enables the link under the brand statement.
+- Pages: create About, FAQ and Contact in Online Store > Pages and pick the
+  templates `page.about`, `page.faq` and `page.contact`. A page with the handle
+  `about` also enables the link under the homepage brand statement. FAQ
+  questions live in the locale files.
 - Store copy lives in `locales/en.default.json` and `locales/nl.json`, editable
   in the admin under Online Store > Themes > Edit default theme content.
 
@@ -46,5 +49,5 @@ is picked in theme settings.
 - [x] Heading font, header with wordmark and language switch, footer with newsletter
 - [x] Homepage, product page, cart, generic page
 - [x] Dutch and English locale files (draft copy)
-- [ ] About and FAQ page content, contact page, 404 and search styling
+- [x] About, FAQ and Contact templates, 404 and search styling
 - [ ] Real photography and final copy
