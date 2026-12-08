@@ -37,7 +37,7 @@
       {%- endif -%}
       <p class="product__price">{{ current_variant.price | money }}</p>
 
-      {% form 'product', product, class: 'product__form' %}
+      {% form 'product', product, id: 'product-form', class: 'product__form' %}
         {%- if product.has_only_default_variant -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}">
         {%- else -%}
@@ -65,6 +65,8 @@
         {{ form | payment_button }}
       {% endform %}
 
+      {% render 'scent-notes', product: product %}
+
       <div class="product__description">{{ product.description }}</div>
 
       <div class="product__details">
@@ -81,6 +83,20 @@
           <p>{{ 'products.shipping' | t }}</p>
         </details>
       </div>
+    </div>
+
+    <div class="sticky-buy" aria-hidden="true">
+      <div class="sticky-buy__info">
+        <span class="sticky-buy__title">{{ product.title | escape }}</span>
+        <span>{{ current_variant.price | money }}</span>
+      </div>
+      <button type="submit" form="product-form" class="button" tabindex="-1" {% unless current_variant.available %}disabled{% endunless %}>
+        {%- if current_variant.available -%}
+          {{ 'products.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.sold_out' | t }}
+        {%- endif -%}
+      </button>
     </div>
   </div>
 {% endblock %}

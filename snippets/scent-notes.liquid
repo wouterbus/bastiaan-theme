@@ -1,0 +1,65 @@
+{% doc %}
+  Renders the top, heart and base notes of a scent as a small three-column list.
+  Reads the product metafields `custom.top_notes`, `custom.heart_notes` and
+  `custom.base_notes` when set; otherwise uses placeholder notes from the
+  locale files for the two launch oils.
+
+  @param {product} product - The product whose notes to show
+
+  @example
+  {% render 'scent-notes', product: product %}
+{% enddoc %}
+{%- liquid
+  assign top = product.metafields.custom.top_notes.value
+  assign heart = product.metafields.custom.heart_notes.value
+  assign base = product.metafields.custom.base_notes.value
+
+  case product.handle
+    when 'orange-cedar'
+      if top == blank
+        assign top = 'scent_notes.orange_cedar_top' | t
+      endif
+      if heart == blank
+        assign heart = 'scent_notes.orange_cedar_heart' | t
+      endif
+      if base == blank
+        assign base = 'scent_notes.orange_cedar_base' | t
+      endif
+    when 'smoked-pine'
+      if top == blank
+        assign top = 'scent_notes.smoked_pine_top' | t
+      endif
+      if heart == blank
+        assign heart = 'scent_notes.smoked_pine_heart' | t
+      endif
+      if base == blank
+        assign base = 'scent_notes.smoked_pine_base' | t
+      endif
+  endcase
+-%}
+
+{%- if top != blank or heart != blank or base != blank -%}
+  <div class="scent-notes">
+    <p class="label-meta scent-notes__title">{{ 'scent_notes.title' | t }}</p>
+    <dl class="scent-notes__list">
+      {%- if top != blank -%}
+        <div>
+          <dt>{{ 'scent_notes.top' | t }}</dt>
+          <dd>{{ top }}</dd>
+        </div>
+      {%- endif -%}
+      {%- if heart != blank -%}
+        <div>
+          <dt>{{ 'scent_notes.heart' | t }}</dt>
+          <dd>{{ heart }}</dd>
+        </div>
+      {%- endif -%}
+      {%- if base != blank -%}
+        <div>
+          <dt>{{ 'scent_notes.base' | t }}</dt>
+          <dd>{{ base }}</dd>
+        </div>
+      {%- endif -%}
+    </dl>
+  </div>
+{%- endif -%}

@@ -31,6 +31,9 @@ shopify theme push --unpublished                       # upload as a new draft t
   cross-sell look them up by handle).
 - Label color: tag a product `label-olive` or `label-beige`. Without a tag,
   Smoked Pine is beige and everything else olive.
+- Scent notes: product metafields `custom.top_notes`, `custom.heart_notes`,
+  `custom.base_notes` (single-line text) override the placeholder notes in the
+  locale files. `custom.number` overrides the No. 01 / No. 02 label number.
 - Navigation menus `main-menu` (header) and `footer` (footer).
 - Pages: create About, FAQ and Contact in Online Store > Pages and pick the
   templates `page.about`, `page.faq` and `page.contact`. A page with the handle

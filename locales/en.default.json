@@ -124,5 +124,17 @@
     "message": "Message",
     "submit": "Send",
     "success": "Thank you. We'll get back to you soon."
+  },
+  "scent_notes": {
+    "title": "Scent notes",
+    "top": "Top",
+    "heart": "Heart",
+    "base": "Base",
+    "orange_cedar_top": "Sweet orange, bergamot",
+    "orange_cedar_heart": "Orange blossom, cedar leaf",
+    "orange_cedar_base": "Cedarwood, vetiver",
+    "smoked_pine_top": "Pine needle, juniper",
+    "smoked_pine_heart": "Fir balsam, rosemary",
+    "smoked_pine_base": "Woodsmoke, guaiac wood"
   }
 }

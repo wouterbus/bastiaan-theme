@@ -825,3 +825,79 @@ summary:focus-visible {
   outline: 2px solid var(--color-amber);
   outline-offset: 3px;
 }
+
+/* Scent notes */
+.scent-notes {
+  padding-block: var(--space-s);
+}
+
+.scent-notes__title {
+  margin-block-end: var(--space-xs);
+  color: var(--color-amber);
+}
+
+.scent-notes__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-s);
+  margin: 0;
+}
+
+.scent-notes__list div {
+  padding-block-start: var(--space-xs);
+  border-block-start: 1px solid var(--color-brass);
+}
+
+.scent-notes__list dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.scent-notes__list dd {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-heading--family);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+/* Sticky add to cart, mobile only */
+.sticky-buy {
+  display: none;
+}
+
+@media (max-width: 749px) {
+  .sticky-buy {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding: 0.75rem var(--page-margin);
+    background: var(--color-paper);
+    border-block-start: var(--rule);
+    box-shadow: 0 -6px 20px rgb(0 0 0 / 0.06);
+  }
+
+  .sticky-buy__info {
+    display: grid;
+    font-size: 0.85rem;
+  }
+
+  .sticky-buy__title {
+    font-family: var(--font-heading--family);
+    font-size: 1.2rem;
+  }
+
+  .sticky-buy .button {
+    padding-inline: 1.2rem;
+  }
+
+  /* Keep the footer clear of the sticky bar */
+  body:has(.sticky-buy) {
+    padding-block-end: 4.5rem;
+  }
+}

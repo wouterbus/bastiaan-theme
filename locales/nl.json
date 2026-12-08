@@ -124,5 +124,17 @@
     "message": "Bericht",
     "submit": "Versturen",
     "success": "Dank je. We nemen snel contact met je op."
+  },
+  "scent_notes": {
+    "title": "Geurnoten",
+    "top": "Top",
+    "heart": "Hart",
+    "base": "Basis",
+    "orange_cedar_top": "Zoete sinaasappel, bergamot",
+    "orange_cedar_heart": "Oranjebloesem, cederblad",
+    "orange_cedar_base": "Cederhout, vetiver",
+    "smoked_pine_top": "Dennennaald, jeneverbes",
+    "smoked_pine_heart": "Zilverspar, rozemarijn",
+    "smoked_pine_base": "Houtrook, guajakhout"
   }
 }
