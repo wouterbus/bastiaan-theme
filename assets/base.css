@@ -955,8 +955,10 @@ details[open] > summary::after {
  * Homepage v3: statement, editorial product rows, ritual
  * ------------------------------------------------------------------ */
 
-.hero {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+@media (min-width: 750px) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
 }
 
 .statement {
@@ -1328,4 +1330,52 @@ details[open] > summary::after {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.75;
+}
+
+
+/* ------------------------------------------------------------------
+ * Mobile hero: full-bleed image on top, text and button below
+ * ------------------------------------------------------------------ */
+@media (max-width: 749px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero__media {
+    order: -1;
+    aspect-ratio: 4 / 5;
+    max-height: 68svh;
+  }
+
+  .hero__media img {
+    object-position: 50% 45%;
+  }
+
+  .hero__text {
+    gap: var(--space-s);
+    padding: var(--space-m) var(--page-margin) var(--space-l);
+  }
+
+  .hero__title {
+    font-size: clamp(2.75rem, 13vw, 3.75rem);
+    max-width: none;
+  }
+
+  .hero__subline {
+    font-size: 1rem;
+    max-width: 32ch;
+  }
+
+  .hero__text .button {
+    width: 100%;
+    text-align: center;
+    margin-block-start: var(--space-xs);
+  }
+
+  .announcement {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding-block: 0.5rem;
+  }
 }
